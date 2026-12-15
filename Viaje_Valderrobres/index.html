@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fin de Año 2026 - La Toscana Española | vIAjes Guti S.L.</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body, html { width: 100%; height: 100%; font-family: 'Segoe UI', Tahoma, sans-serif; overflow: hidden; background-color: #181c16; }
+        .grid-container { display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 1fr 1fr; width: 100vw; height: 100vh; position: relative; }
+        .quadrant { position: relative; overflow: hidden; display: flex; align-items: center; justify-content: center; text-decoration: none; color: white; }
+        .quadrant:nth-child(1) { border-right: 2px solid rgba(212, 175, 55, 0.85); border-bottom: 2px solid rgba(212, 175, 55, 0.85); }
+        .quadrant:nth-child(2) { border-left: 2px solid rgba(212, 175, 55, 0.85); border-bottom: 2px solid rgba(212, 175, 55, 0.85); }
+        .quadrant:nth-child(3) { border-right: 2px solid rgba(212, 175, 55, 0.85); border-top: 2px solid rgba(212, 175, 55, 0.85); }
+        .quadrant:nth-child(4) { border-left: 2px solid rgba(212, 175, 55, 0.85); border-top: 2px solid rgba(212, 175, 55, 0.85); }
+        .bg-image { position: absolute; top: 0; left: 0; width: 100%; height: 100%; background-size: cover; background-position: center; transition: transform 0.6s ease, filter 0.6s ease; filter: brightness(0.65); z-index: 1; }
+        .quadrant:hover .bg-image { transform: scale(1.12); filter: brightness(0.9); }
+        .section-title { position: relative; z-index: 2; font-size: 1.55rem; font-weight: 700; text-transform: uppercase; letter-spacing: 2px; text-align: center; padding: 14px 24px; background: rgba(24, 28, 22, 0.75); border: 1px solid rgba(212, 175, 55, 0.6); border-radius: 8px; backdrop-filter: blur(4px); transition: transform 0.4s ease, background 0.4s ease; text-shadow: 2px 2px 6px rgba(0,0,0,0.8); max-width: 85%; }
+        .quadrant:hover .section-title { transform: scale(1.07); background: rgba(139, 90, 43, 0.85); border-color: #fff; }
+        .main-header { 
+            position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); z-index: 10; 
+            background: linear-gradient(rgba(16, 20, 14, 0.58), rgba(16, 20, 14, 0.72)), url('portada.jpg'), url('portada.png');
+            background-size: cover; background-position: center;
+            border: 2.5px solid #d4af37; padding: 18px 34px; border-radius: 14px; text-align: center; color: #fff; 
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.85); width: auto; max-width: 88%; 
+            transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease, border-color 0.35s ease;
+        }
+        .main-header:hover {
+            transform: translate(-50%, -50%) scale(1.05);
+            border-color: #fff;
+            box-shadow: 0 20px 50px rgba(212, 175, 55, 0.45);
+        }
+        .top-motto { font-size: 0.8rem; letter-spacing: 2.5px; text-transform: uppercase; color: #d0d8c8; margin-bottom: 6px; }
+        .main-header h1 { font-size: 1.95rem; line-height: 1.25; letter-spacing: 2px; color: #f3e5ab; margin-bottom: 8px; text-transform: uppercase; }
+        .main-header h1 span { display: block; font-size: 1.55rem; color: #fff; margin-top: 2px; }
+        .agency-sign { font-size: 0.95rem; color: #a8b5a0; letter-spacing: 1.5px; border-top: 1px solid rgba(212, 175, 55, 0.4); padding-top: 6px; }
+        .agency-sign strong { color: #f3e5ab; }
+        .ia-highlight { color: #d4af37; font-weight: 800; text-decoration: underline; }
+        .music-btn { position: fixed; top: 15px; right: 15px; z-index: 50; background: rgba(20, 24, 18, 0.88); color: #f3e5ab; border: 1.5px solid #d4af37; padding: 8px 14px; border-radius: 20px; font-size: 0.85rem; font-weight: bold; cursor: pointer; backdrop-filter: blur(4px); }
+        .music-btn:hover, .music-btn.playing { background: #d4af37; color: #181c16; }
+        .img-excursiones { background: linear-gradient(135deg, #3b4d2b 0%, #1c2614 100%); background-image: url('foto-excursiones.jpg'); background-size: cover; background-position: center; }
+        .img-lugares { background: linear-gradient(135deg, #5c4928 0%, #241c10 100%); background-image: url('foto-lugares.jpg'); background-size: cover; background-position: center; }
+        .img-pueblos { background: linear-gradient(135deg, #634329 0%, #26190f 100%); background-image: url('foto-pueblos.jpg'); background-size: cover; background-position: center; }
+        .img-restaurantes { background: linear-gradient(135deg, #4f2c2c 0%, #211212 100%); background-image: url('foto-restaurantes.jpg'); background-size: cover; background-position: center; }
+        @media (max-width: 768px) {
+            .main-header { padding: 11px 16px; border-width: 2px; max-width: 82%; }
+            .top-motto { font-size: 0.65rem; letter-spacing: 1.5px; margin-bottom: 3px; }
+            .main-header h1 { font-size: 1.15rem; letter-spacing: 1px; margin-bottom: 4px; }
+            .main-header h1 span { font-size: 0.95rem; }
+            .agency-sign { font-size: 0.75rem; padding-top: 4px; }
+            .section-title { font-size: 0.92rem; letter-spacing: 1px; padding: 8px 10px; }
+            .quadrant:nth-child(1) .section-title, .quadrant:nth-child(2) .section-title { margin-bottom: 35px; }
+            .quadrant:nth-child(3) .section-title, .quadrant:nth-child(4) .section-title { margin-top: 35px; }
+            .music-btn { top: 10px; right: 10px; padding: 6px 11px; font-size: 0.75rem; }
+        }
+    </style>
+</head>
+<body>
+    <audio id="bgMusic" loop><source src="musica.mp3" type="audio/mpeg"></audio>
+    <a href="agenda.html" class="music-btn" style="right: auto; left: 15px; text-decoration: none;">🎬 Ver Ruta Animada</a>
+    <button id="musicBtn" class="music-btn" onclick="toggleMusic()">🎵 Activar música</button>
+    <header class="main-header">
+        <div class="top-motto">Por un viaje inolvidable</div>
+        <h1>FIN DE AÑO 2026.<span>LA TOSCANA ESPAÑOLA</span></h1>
+        <div class="agency-sign">por <strong>v<span class="ia-highlight">IA</span>jes Guti S.L.</strong></div>
+    </header>
+    <main class="grid-container">
+        <a href="excursiones.html" class="quadrant"><div class="bg-image img-excursiones"></div><div class="section-title">1. Excursiones por la zona</div></a>
+        <a href="lugares.html" class="quadrant"><div class="bg-image img-lugares"></div><div class="section-title">2. Lugares de interés</div></a>
+        <a href="pueblos.html" class="quadrant"><div class="bg-image img-pueblos"></div><div class="section-title">3. Pueblos que visitar</div></a>
+        <a href="restaurantes.html" class="quadrant"><div class="bg-image img-restaurantes"></div><div class="section-title">4. Restaurantes por la zona</div></a>
+    </main>
+    <script>
+        function toggleMusic() {
+            const audio = document.getElementById('bgMusic'), btn = document.getElementById('musicBtn');
+            if (audio.paused) {
+                audio.play().then(() => { btn.textContent = '⏸️ Pausar música'; btn.classList.add('playing'); })
+                .catch(() => alert('Guarda un archivo llamado "musica.mp3" en la carpeta para escuchar la música.'));
+            } else { audio.pause(); btn.textContent = '🎵 Activar música'; btn.classList.remove('playing'); }
+        }
+    </script>
+</body>
+</html>

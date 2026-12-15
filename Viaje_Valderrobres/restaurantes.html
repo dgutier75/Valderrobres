@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>4. Restaurantes Familiares - Fin de Año 2026</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Segoe UI', Tahoma, sans-serif; background-color: #181c16; color: #f3e5ab; min-height: 100vh; padding-bottom: 60px; }
+        header { background: rgba(24, 28, 22, 0.95); border-bottom: 3px solid #d4af37; padding: 20px 40px; display: flex; justify-content: space-between; align-items: center; position: sticky; top: 0; z-index: 100; }
+        .back-btn { text-decoration: none; color: #181c16; background-color: #d4af37; padding: 10px 20px; border-radius: 6px; font-weight: bold; }
+        .header-title { text-align: right; }
+        .header-title h1 { font-size: 1.8rem; text-transform: uppercase; letter-spacing: 2px; }
+        .header-title p { color: #d0d8c8; font-size: 0.95rem; }
+        .container { max-width: 1200px; margin: 30px auto; padding: 0 20px; }
+        .filter-bar { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 25px; justify-content: center; }
+        .filter-btn { background: #232920; color: #f3e5ab; border: 1px solid #d4af37; padding: 8px 16px; border-radius: 20px; cursor: pointer; font-weight: bold; }
+        .filter-btn.active, .filter-btn:hover { background: #d4af37; color: #181c16; }
+        .cards-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 25px; margin-bottom: 50px; }
+        .card { background: #232920; border: 2px solid rgba(212, 175, 55, 0.4); border-radius: 12px; padding: 22px; display: flex; flex-direction: column; justify-content: space-between; }
+        .card.status-confirmada { border-color: #4caf50; background: #1e291e; }
+        .card.status-espera { border-color: #ff9800; }
+        .card-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; margin-bottom: 8px; }
+        .card h2 { font-size: 1.28rem; color: #f3e5ab; }
+        .town-tag { background: rgba(212, 175, 55, 0.2); color: #d4af37; padding: 4px 10px; border-radius: 6px; font-size: 0.85rem; font-weight: bold; }
+        .day-badge { display: inline-block; background: rgba(76, 175, 80, 0.2); border: 1px solid #4caf50; color: #a5d6a7; padding: 3px 10px; border-radius: 12px; font-size: 0.82rem; font-weight: bold; margin-bottom: 10px; }
+        .card p { color: #e0e6dc; font-size: 0.94rem; line-height: 1.5; margin-bottom: 14px; }
+        .booking-box { background: #181c16; padding: 12px; border-radius: 8px; border: 1px solid rgba(212, 175, 55, 0.3); }
+        .booking-row { display: flex; gap: 8px; flex-wrap: wrap; }
+        .booking-box select, .booking-box input { padding: 7px 10px; border-radius: 5px; border: 1px solid #555; background: #232920; color: #fff; font-size: 0.88rem; }
+        .booking-box input { flex-grow: 1; }
+        .actions-row { display: flex; gap: 8px; margin-top: 10px; flex-wrap: wrap; }
+        .btn-maps { background: #2e7d32; color: #fff; text-decoration: none; padding: 8px 12px; border-radius: 6px; font-size: 0.84rem; font-weight: bold; }
+        .btn-ficha { background: #d4af37; color: #181c16; text-decoration: none; padding: 8px 12px; border-radius: 6px; font-size: 0.84rem; font-weight: bold; }
+        .notes-section { background: #232920; border: 2px solid #d4af37; border-radius: 12px; padding: 30px; }
+        .note-input-group { display: flex; gap: 15px; margin: 15px 0 25px; flex-wrap: wrap; }
+        .note-input-group select, .note-input-group input { padding: 12px 15px; border-radius: 6px; border: 1px solid #d4af37; background: #181c16; color: #fff; font-size: 1rem; }
+        .note-input-group input { flex-grow: 1; min-width: 250px; }
+        .note-input-group button { padding: 12px 25px; background: #d4af37; color: #181c16; border: none; border-radius: 6px; font-weight: bold; cursor: pointer; }
+        .notes-list { display: flex; flex-direction: column; gap: 12px; }
+        .note-item { background: #181c16; border-left: 4px solid #d4af37; padding: 15px 20px; border-radius: 6px; display: flex; justify-content: space-between; align-items: center; }
+        .delete-btn { background: transparent; border: 1px solid #ff6b6b; color: #ff6b6b; padding: 5px 10px; border-radius: 4px; cursor: pointer; }
+        footer { text-align: center; margin-top: 40px; color: #a8b5a0; font-size: 0.9rem; }
+        @media (max-width: 768px) { .cards-grid { grid-template-columns: 1fr; } header { flex-direction: column; gap: 15px; text-align: center; } }
+    </style>
+</head>
+<body>
+    <header>
+        <a href="index.html" class="back-btn">← Volver a Portada</a>
+        <div class="header-title"><h1>4. Restaurantes Familiares</h1><p>8 opciones reales por la zona · Acceso directo a Google Maps, teléfono y carta</p></div>
+    </header>
+    <div class="container">
+        <div class="filter-bar">
+            <button class="filter-btn active" onclick="filterTown('todos', this)">Todos (8)</button>
+            <button class="filter-btn" onclick="filterTown('Valderrobres', this)">Valderrobres (2)</button>
+            <button class="filter-btn" onclick="filterTown('Beceite', this)">Beceite (2)</button>
+            <button class="filter-btn" onclick="filterTown('Fresneda-Calaceite', this)">Fresneda / Calaceite (2)</button>
+            <button class="filter-btn" onclick="filterTown('Morella', this)">Morella (2)</button>
+        </div>
+        <div class="cards-grid" id="restaurantsGrid">
+    <article class="card" data-id="r1" data-town="Valderrobres">
+        <div>
+            <div class="card-top"><h2>1. La Fonda de la Plaza</h2><span class="town-tag">Valderrobres</span></div>
+            <span class="day-badge">📅 30 Dic · Cena Llegada</span>
+            <p>En la Plaza de España de Valderrobres. Cocina tradicional aragonesa, carnes y raciones para compartir.</p>
+        </div>
+        <div>
+            <div class="booking-box"><div class="booking-row">
+                <select class="status-select" onchange="saveBooking('r1')"><option value="pendiente">⏳ Pendiente</option><option value="espera">📞 Contactado</option><option value="confirmada">✅ Confirmada</option></select>
+                <input type="text" class="detail-input" placeholder="Día / Hora" onchange="saveBooking('r1')">
+            </div></div>
+            <div class="actions-row">
+                <a href="https://www.google.com/maps/search/?api=1&query=La+Fonda+de+la+Plaza+Valderrobres" target="_blank" class="btn-maps">📍 Ver Fotos, Carta y Teléfono</a>
+                <a href="rest-fonda-plaza.html" class="btn-ficha">Muro de Fotos →</a>
+            </div>
+        </div>
+    </article>
+    <article class="card" data-id="r2" data-town="Valderrobres">
+        <div>
+            <div class="card-top"><h2>2. Hotel Restaurante El Salt</h2><span class="town-tag">Valderrobres</span></div>
+            <span class="day-badge">📅 31 Dic · Cena Nochevieja</span>
+            <p>Frente al río en Valderrobres. Restaurante tradicional amplio con carnes y guisos de la tierra.</p>
+        </div>
+        <div>
+            <div class="booking-box"><div class="booking-row">
+                <select class="status-select" onchange="saveBooking('r2')"><option value="pendiente">⏳ Pendiente</option><option value="espera">📞 Contactado</option><option value="confirmada">✅ Confirmada</option></select>
+                <input type="text" class="detail-input" placeholder="Día / Hora" onchange="saveBooking('r2')">
+            </div></div>
+            <div class="actions-row">
+                <a href="https://www.google.com/maps/search/?api=1&query=Hotel+Restaurante+El+Salt+Valderrobres" target="_blank" class="btn-maps">📍 Ver Fotos, Carta y Teléfono</a>
+                <a href="rest-valderrobres-tradicional.html" class="btn-ficha">Muro de Fotos →</a>
+            </div>
+        </div>
+    </article>
+    <article class="card" data-id="r3" data-town="Beceite">
+        <div>
+            <div class="card-top"><h2>3. Fonda Urquizu</h2><span class="town-tag">Beceite</span></div>
+            <span class="day-badge">📅 31 Dic · Comida tras Parrizal</span>
+            <p>Restaurante tradicional de toda la vida en el centro de Beceite, ideal tras bajar del Parrizal.</p>
+        </div>
+        <div>
+            <div class="booking-box"><div class="booking-row">
+                <select class="status-select" onchange="saveBooking('r3')"><option value="pendiente">⏳ Pendiente</option><option value="espera">📞 Contactado</option><option value="confirmada">✅ Confirmada</option></select>
+                <input type="text" class="detail-input" placeholder="Día / Hora" onchange="saveBooking('r3')">
+            </div></div>
+            <div class="actions-row">
+                <a href="https://www.google.com/maps/search/?api=1&query=Fonda+Urquizu+Beceite" target="_blank" class="btn-maps">📍 Ver Fotos, Carta y Teléfono</a>
+                <a href="rest-urquizu.html" class="btn-ficha">Muro de Fotos →</a>
+            </div>
+        </div>
+    </article>
+    <article class="card" data-id="r4" data-town="Beceite">
+        <div>
+            <div class="card-top"><h2>4. La Fábrica de Solfa</h2><span class="town-tag">Beceite</span></div>
+            <span class="day-badge">📅 31 Dic · Opción B Beceite</span>
+            <p>Antigua fábrica de papel junto al río Matarraña en Beceite.</p>
+        </div>
+        <div>
+            <div class="booking-box"><div class="booking-row">
+                <select class="status-select" onchange="saveBooking('r4')"><option value="pendiente">⏳ Pendiente</option><option value="espera">📞 Contactado</option><option value="confirmada">✅ Confirmada</option></select>
+                <input type="text" class="detail-input" placeholder="Día / Hora" onchange="saveBooking('r4')">
+            </div></div>
+            <div class="actions-row">
+                <a href="https://www.google.com/maps/search/?api=1&query=La+Fabrica+de+Solfa+Beceite" target="_blank" class="btn-maps">📍 Ver Fotos, Carta y Teléfono</a>
+                <a href="rest-solfa.html" class="btn-ficha">Muro de Fotos →</a>
+            </div>
+        </div>
+    </article>
+    <article class="card" data-id="r5" data-town="Fresneda-Calaceite">
+        <div>
+            <div class="card-top"><h2>5. Bar-Restaurante Matarraña</h2><span class="town-tag">Fresneda-Calaceite</span></div>
+            <span class="day-badge">📅 1 Ene · Comida La Fresneda</span>
+            <p>Restaurante tradicional en La Fresneda para comer de manera informal en familia.</p>
+        </div>
+        <div>
+            <div class="booking-box"><div class="booking-row">
+                <select class="status-select" onchange="saveBooking('r5')"><option value="pendiente">⏳ Pendiente</option><option value="espera">📞 Contactado</option><option value="confirmada">✅ Confirmada</option></select>
+                <input type="text" class="detail-input" placeholder="Día / Hora" onchange="saveBooking('r5')">
+            </div></div>
+            <div class="actions-row">
+                <a href="https://www.google.com/maps/search/?api=1&query=Restaurante+Matarrana+La+Fresneda" target="_blank" class="btn-maps">📍 Ver Fotos, Carta y Teléfono</a>
+                <a href="rest-matarrana-fresneda.html" class="btn-ficha">Muro de Fotos →</a>
+            </div>
+        </div>
+    </article>
+    <article class="card" data-id="r6" data-town="Fresneda-Calaceite">
+        <div>
+            <div class="card-top"><h2>6. Fonda Alcalá</h2><span class="town-tag">Fresneda-Calaceite</span></div>
+            <span class="day-badge">📅 2 Ene · Comida Calaceite</span>
+            <p>Restaurante histórico en Calaceite de cocina tradicional aragonesa.</p>
+        </div>
+        <div>
+            <div class="booking-box"><div class="booking-row">
+                <select class="status-select" onchange="saveBooking('r6')"><option value="pendiente">⏳ Pendiente</option><option value="espera">📞 Contactado</option><option value="confirmada">✅ Confirmada</option></select>
+                <input type="text" class="detail-input" placeholder="Día / Hora" onchange="saveBooking('r6')">
+            </div></div>
+            <div class="actions-row">
+                <a href="https://www.google.com/maps/search/?api=1&query=Fonda+Alcala+Calaceite" target="_blank" class="btn-maps">📍 Ver Fotos, Carta y Teléfono</a>
+                <a href="rest-alcala.html" class="btn-ficha">Muro de Fotos →</a>
+            </div>
+        </div>
+    </article>
+    <article class="card" data-id="r7" data-town="Morella">
+        <div>
+            <div class="card-top"><h2>7. Mesón del Pastor</h2><span class="town-tag">Morella</span></div>
+            <span class="day-badge">📅 2 Ene · Cena en Morella</span>
+            <p>Restaurante tradicional dentro del recinto amurallado de Morella.</p>
+        </div>
+        <div>
+            <div class="booking-box"><div class="booking-row">
+                <select class="status-select" onchange="saveBooking('r7')"><option value="pendiente">⏳ Pendiente</option><option value="espera">📞 Contactado</option><option value="confirmada">✅ Confirmada</option></select>
+                <input type="text" class="detail-input" placeholder="Día / Hora" onchange="saveBooking('r7')">
+            </div></div>
+            <div class="actions-row">
+                <a href="https://www.google.com/maps/search/?api=1&query=Meson+del+Pastor+Morella" target="_blank" class="btn-maps">📍 Ver Fotos, Carta y Teléfono</a>
+                <a href="rest-morella-planb.html" class="btn-ficha">Muro de Fotos →</a>
+            </div>
+        </div>
+    </article>
+    <article class="card" data-id="r8" data-town="Morella">
+        <div>
+            <div class="card-top"><h2>8. Casa Roque</h2><span class="town-tag">Morella</span></div>
+            <span class="day-badge">📅 2 Ene · Opción B Morella</span>
+            <p>Restaurante clásico en Morella conocido por sus croquetas morellanas y carnes.</p>
+        </div>
+        <div>
+            <div class="booking-box"><div class="booking-row">
+                <select class="status-select" onchange="saveBooking('r8')"><option value="pendiente">⏳ Pendiente</option><option value="espera">📞 Contactado</option><option value="confirmada">✅ Confirmada</option></select>
+                <input type="text" class="detail-input" placeholder="Día / Hora" onchange="saveBooking('r8')">
+            </div></div>
+            <div class="actions-row">
+                <a href="https://www.google.com/maps/search/?api=1&query=Restaurante+Casa+Roque+Morella" target="_blank" class="btn-maps">📍 Ver Fotos, Carta y Teléfono</a>
+                <a href="rest-casa-roque.html" class="btn-ficha">Muro de Fotos →</a>
+            </div>
+        </div>
+    </article></div>
+
+        <section class="notes-section">
+            <h2>📝 Notas de Restaurantes</h2>
+            <div class="note-input-group">
+                <select id="authorSelect"><option value="Papá">Papá</option><option value="Mamá">Mamá</option><option value="Ana">Ana</option><option value="María">María</option><option value="Nacho">Nacho</option></select>
+                <input type="text" id="noteInput" placeholder="Apunta aquí reservas o preferencias...">
+                <button onclick="addNote()">Guardar Nota</button>
+            </div>
+            <div class="notes-list" id="notesList"></div>
+        </section>
+        <footer>Por un viaje inolvidable · <strong>vIAjes Guti S.L.</strong> · Valderrobres 2026</footer>
+    </div>
+    <script>
+        const DB_URL = "https://findeano-valderrobres-default-rtdb.europe-west1.firebasedatabase.app";
+        function filterTown(town, btn) {
+            document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active')); btn.classList.add('active');
+            document.querySelectorAll('#restaurantsGrid .card').forEach(c => { c.style.display = (town === 'todos' || c.dataset.town === town) ? 'flex' : 'none'; });
+        }
+        async function saveBooking(id) {
+            const card = document.querySelector(`.card[data-id="${id}"]`), status = card.querySelector('.status-select').value, detail = card.querySelector('.detail-input').value;
+            card.classList.remove('status-confirmada', 'status-espera');
+            if (status === 'confirmada') card.classList.add('status-confirmada');
+            if (status === 'espera') card.classList.add('status-espera');
+            await fetch(DB_URL + "/reservas/" + id + ".json", { method: "PUT", body: JSON.stringify({ status, detail }) });
+        }
+        async function loadBookings() {
+            try {
+                const res = await fetch(DB_URL + "/reservas.json"), data = await res.json() || {};
+                Object.keys(data).forEach(id => {
+                    const card = document.querySelector(`.card[data-id="${id}"]`);
+                    if (card) {
+                        card.querySelector('.status-select').value = data[id].status || 'pendiente';
+                        card.querySelector('.detail-input').value = data[id].detail || '';
+                        if (data[id].status === 'confirmada') card.classList.add('status-confirmada');
+                        if (data[id].status === 'espera') card.classList.add('status-espera');
+                    }
+                });
+            } catch (e) {}
+        }
+        const NOTES_KEY = 'notas_valderrobres_restaurantes';
+        function getNotes() { return JSON.parse(localStorage.getItem(NOTES_KEY) || '[]'); }
+        function saveNotes(n) { localStorage.setItem(NOTES_KEY, JSON.stringify(n)); }
+        function addNote() {
+            const author = document.getElementById('authorSelect').value, input = document.getElementById('noteInput'), text = input.value.trim();
+            if (!text) return;
+            const n = getNotes(); n.push({ author, text }); saveNotes(n); input.value = ''; renderNotes();
+        }
+        function deleteNote(i) { const n = getNotes(); n.splice(i, 1); saveNotes(n); renderNotes(); }
+        function renderNotes() {
+            const list = document.getElementById('notesList'), notes = getNotes();
+            list.innerHTML = notes.length === 0 ? '<p style="color:#888;">Aún no hay notas guardadas.</p>' : '';
+            notes.forEach((note, i) => {
+                const item = document.createElement('div'); item.className = 'note-item';
+                item.innerHTML = '<div><strong style="color:#d4af37;">' + note.author + ':</strong> ' + note.text + '</div><button class="delete-btn" onclick="deleteNote(' + i + ')">Borrar</button>';
+                list.appendChild(item);
+            });
+        }
+        document.addEventListener('DOMContentLoaded', () => { loadBookings(); renderNotes(); });
+    </script>
+</body>
+</html>
