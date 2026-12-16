@@ -305,25 +305,14 @@
                 const pos = worldToScreen(currentPopup.lat, currentPopup.lng);
                 const isMob = w < 800;
                 const safeX = Math.max(isMob ? 88 : 115, Math.min(w - (isMob ? 88 : 115), pos.x));
-                if (isMob) {
-                    const safeYDown = Math.max(58, Math.min(h - 150, pos.y));
-                    mHtml += `<div class="active-popup" style="left:${safeX}px;top:${safeYDown}px;transform:translate(-50%, 6px);">
-                        <div class="flag-emoji">🚩</div>
-                        <div class="popup-card" style="margin-top:2px;margin-bottom:0;">
-                            <img src="${currentPopup.img}" onerror="this.style.display='none'">
-                            <p>${currentPopup.texto}</p>
-                        </div>
-                    </div>`;
-                } else {
-                    const safeYUp = Math.max(175, Math.min(h - 15, pos.y));
-                    mHtml += `<div class="active-popup" style="left:${safeX}px;top:${safeYUp}px;">
-                        <div class="popup-card">
-                            <img src="${currentPopup.img}" onerror="this.style.display='none'">
-                            <p>${currentPopup.texto}</p>
-                        </div>
-                        <div class="flag-emoji">🚩</div>
-                    </div>`;
-                }
+                const safeY = Math.max(isMob ? 150 : 175, Math.min(h - 15, pos.y));
+                mHtml += `<div class="active-popup" style="left:${safeX}px;top:${safeY}px;">
+                    <div class="popup-card">
+                        <img src="${currentPopup.img}" onerror="this.style.display='none'">
+                        <p>${currentPopup.texto}</p>
+                    </div>
+                    <div class="flag-emoji">🚩</div>
+                </div>`;
             }
             if (showActor && carLat !== null) {
                 const cPos = worldToScreen(carLat, carLng);
