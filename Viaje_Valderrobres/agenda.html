@@ -87,7 +87,7 @@
     </div>
     <script>
                 const C = {
-            madrid: [40.5067, -3.6685],
+            madrid: [40.5062, -3.6798],
             guadalajara: [40.633, -3.167],
             zaragoza: [41.648, -0.889],
             alcaniz: [41.050, -0.133],
@@ -108,7 +108,7 @@
             morella: [40.6192, -0.1003]
         };
 
-        const ETIQUETAS_MAPA = [
+                const ETIQUETAS_MAPA = [
             { nombre: "MADRID (Burguete 11)", coords: C.madrid, tipo: "capital" },
             { nombre: "Guadalajara", coords: C.guadalajara, tipo: "ciudad" },
             { nombre: "ZARAGOZA", coords: C.zaragoza, tipo: "capital" },
@@ -125,8 +125,14 @@
             { nombre: "Calaceite", coords: C.calaceite, tipo: "pueblo" },
             { nombre: "〰️ Río Ebro", coords: [41.150, 0.350], tipo: "rio" },
             { nombre: "〰️ Río Matarraña", coords: [40.960, 0.140], tipo: "rio" },
+            { nombre: "〰️ Río Tastavins", coords: [40.840, 0.065], tipo: "rio" },
+            { nombre: "〰️ Río Algars", coords: [40.985, 0.255], tipo: "rio" },
+            { nombre: "〰️ Río Guadalope", coords: [41.070, -0.150], tipo: "rio" },
+            { nombre: "💧 Embalse de Pena", coords: [40.815, 0.125], tipo: "rio" },
+            { nombre: "💧 Mar de Aragón", coords: [41.260, 0.050], tipo: "rio" },
             { nombre: "🌲 P.N. Puertos de Beceite", coords: [40.785, 0.230], tipo: "parque" },
-            { nombre: "🌲 Parque Natural Els Ports", coords: [40.760, 0.320], tipo: "parque" }
+            { nombre: "🌲 Parque Natural Els Ports", coords: [40.760, 0.320], tipo: "parque" },
+            { nombre: "🦩 P.N. Delta del Ebro", coords: [40.715, 0.720], tipo: "parque" }
         ];
 
         const PLAN_VIAJE = [
@@ -134,9 +140,10 @@
                 titulo: "DÍA 1 · 30 DICIEMBRE", sub: "C/ Burguete 11 (Madrid) → Valderrobres",
                 introEspacio: true,
                 pasos: [
-                    { modo: "coche", franja: "Salida", menu: "Salimos desde C/ Burguete 11", popup: "¡Salimos desde Burguete 11 a tope!", img: "madrid1.jpg", zoomRuta: 13, zoomParada: 13, ruta: [C.madrid] },
-                    { modo: "coche", franja: "En ruta", menu: "Viaje por Zaragoza y Alcañiz", popup: "Entrando en tierras del Matarraña", img: "entorno3.jpg", zoomRuta: 8, zoomParada: 11, ruta: [C.madrid, C.guadalajara, C.zaragoza, C.alcaniz] },
-                    { modo: "coche", franja: "Llegada", menu: "Llegada a Valderrobres (Apartamentos)", popup: "Aparcamos junto al Puente de Piedra", img: "pvalde1.jpg", zoomRuta: 12, zoomParada: 16, ruta: [C.alcaniz, C.valdePuente, C.valdeApto] },
+                    { modo: "coche", franja: "Salida", menu: "Salimos desde garaje C/ Burguete 11", popup: "¡Salimos desde Burguete 11 a tope!", img: "madrid1.jpg", zoomRuta: 15, zoomParada: 15, ruta: [C.madrid] },
+                    { modo: "coche", franja: "Autovía", menu: "Madrid → Guadalajara → Zaragoza", popup: "¡Dormidos hasta Zaragoza!", img: "madrid1.jpg", zoomRuta: 8, zoomParada: 8, ruta: [C.madrid, C.guadalajara, C.zaragoza] },
+                    { modo: "coche", franja: "En ruta", menu: "Zaragoza → Alcañiz (Matarraña)", popup: "Entrando en tierras del Matarraña", img: "entorno3.jpg", zoomRuta: 9, zoomParada: 10, ruta: [C.zaragoza, C.alcaniz] },
+                    { modo: "coche", franja: "Llegada", menu: "Llegada panorámica a Valderrobres", popup: "Aparcamos junto al Puente de Piedra", img: "pvalde1.jpg", zoomRuta: 10, zoomParada: 16, zoomLento: 8500, ruta: [C.alcaniz, C.valdePuente, C.valdeApto] },
                     { modo: "pie", franja: "Tarde", menu: "Paseo a pie dentro del pueblo al Castillo", popup: "Subiendo a pie por el casco antiguo", img: "valde1.jpg", zoomRuta: 16, zoomParada: 17, ruta: [C.valdeApto, C.valdeCastillo] },
                     { modo: "pie", franja: "Cena", menu: "A pie hasta Baudilio y vuelta al apto", popup: "Raciones y brasa en Plaza de España", img: "pvalde2.jpg", zoomRuta: 16, zoomParada: 17, zoomFinal: 10, ruta: [C.valdeCastillo, C.valdeBaudilio, C.valdeApto] }
                 ]
@@ -334,7 +341,7 @@
 
             const stepDir = targetZoom > currentZoom ? 1 : -1;
             const totalSteps = Math.abs(targetZoom - currentZoom);
-            const msPerStep = customDuration ? Math.round(customDuration / totalSteps) : Math.max(850, Math.round(4400 / totalSteps));
+            const msPerStep = customDuration ? Math.round(customDuration / totalSteps) : Math.max(1150, Math.round(6200 / totalSteps));
 
             while (currentZoom !== targetZoom) {
                 if (runId !== myRun) return;
@@ -397,11 +404,12 @@
 
             if (dayData.introEspacio && startStep === 0) {
                 showActor = false;
-                currentZoom = 4;
+                currentZoom = 5;
                 camLat = C.madrid[0]; camLng = C.madrid[1];
                 renderMap(camLat, camLng, false);
-                await wait(600);
-                await smoothZoomTo(13, C.madrid[0], C.madrid[1], myRun, 6500);
+                await wait(1200);
+                await wait(1400);
+                await smoothZoomTo(15, C.madrid[0], C.madrid[1], myRun, 8000);
                 if (runId !== myRun) return;
                 showActor = true;
                 trailCoords.push(C.madrid);
@@ -431,7 +439,8 @@
                     } else {
                         const prev = trailCoords[trailCoords.length - 1];
                         const flip = target[1] < prev[1];
-                        const steps = 60;
+                        const dist = Math.hypot(target[0] - prev[0], target[1] - prev[1]);
+                        const steps = Math.max(55, Math.min(100, Math.round(dist * 45)));
                         trailCoords.push([prev[0], prev[1]]);
                         for (let s = 1; s <= steps; s++) {
                             if (runId !== myRun) return;
@@ -441,14 +450,14 @@
                             camLat = lat; camLng = lng;
                             trailCoords[trailCoords.length - 1] = [lat, lng];
                             renderMap(lat, lng, flip);
-                            await new Promise(res => setTimeout(res, 40));
+                            await new Promise(res => setTimeout(res, 38));
                         }
                     }
                 }
 
                 const dest = paso.ruta[paso.ruta.length - 1];
                 if (Math.abs(currentZoom - paso.zoomParada) >= 1) {
-                    await smoothZoomTo(paso.zoomParada, dest[0], dest[1], myRun);
+                    await smoothZoomTo(paso.zoomParada, dest[0], dest[1], myRun, paso.zoomLento || null);
                 }
                 currentPopup = { lat: dest[0], lng: dest[1], texto: paso.popup, img: paso.img };
                 renderMap(dest[0], dest[1], false);
