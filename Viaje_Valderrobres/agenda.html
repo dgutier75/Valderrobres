@@ -303,8 +303,8 @@
                 const pos = worldToScreen(currentPopup.lat, currentPopup.lng);
                 const isMob = w < 800;
                 const safeX = Math.max(isMob ? 88 : 115, Math.min(w - (isMob ? 88 : 115), pos.x));
-                if (isMob && pos.y < h * 0.48) {
-                    const safeYDown = Math.max(55, Math.min(h - 155, pos.y));
+                if (isMob) {
+                    const safeYDown = Math.max(58, Math.min(h - 150, pos.y));
                     mHtml += `<div class="active-popup" style="left:${safeX}px;top:${safeYDown}px;transform:translate(-50%, 6px);">
                         <div class="flag-emoji">🚩</div>
                         <div class="popup-card" style="margin-top:2px;margin-bottom:0;">
@@ -313,7 +313,7 @@
                         </div>
                     </div>`;
                 } else {
-                    const safeYUp = Math.max(isMob ? 155 : 175, Math.min(h - 15, pos.y));
+                    const safeYUp = Math.max(175, Math.min(h - 15, pos.y));
                     mHtml += `<div class="active-popup" style="left:${safeX}px;top:${safeYUp}px;">
                         <div class="popup-card">
                             <img src="${currentPopup.img}" onerror="this.style.display='none'">
