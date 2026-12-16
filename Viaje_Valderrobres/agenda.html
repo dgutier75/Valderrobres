@@ -27,7 +27,7 @@
         #tileBack, #tileLayer, #vectorLayer, #labelsLayer, #markerLayer { position: absolute; inset: 0; pointer-events: none; }
         #tileBack img, #tileLayer img { position: absolute; user-select: none; }
 
-        .day-hud { display: none !important; }
+        .day-hud { position: absolute; top: 14px; left: 14px; z-index: 50; background: rgba(18, 22, 16, 0.94); border: 2px solid #d4af37; border-left: 6px solid #d32f2f; padding: 9px 15px; border-radius: 8px; box-shadow: 0 6px 20px rgba(0,0,0,0.75); }
         .day-hud span { display: block; font-size: 0.7rem; color: #a8b5a0; text-transform: uppercase; letter-spacing: 1px; }
         .day-hud h2 { font-size: 1.1rem; color: #f3e5ab; }
 
@@ -56,7 +56,7 @@
             .main-layout { flex-direction: column-reverse; height: calc(100vh - 86px); }
             .sidebar { width: 100%; height: 34%; border-right: none; border-top: 2px solid #d4af37; padding: 8px; }
             .cinema-stage { width: 100%; height: 66%; }
-            .day-hud { display: none !important; }
+            .day-hud { position: absolute; top: 14px; left: 14px; z-index: 50; background: rgba(18, 22, 16, 0.94); border: 2px solid #d4af37; border-left: 6px solid #d32f2f; padding: 9px 15px; border-radius: 8px; box-shadow: 0 6px 20px rgba(0,0,0,0.75); }
             .day-hud span { font-size: 0.6rem; }
             .day-hud h2 { font-size: 0.78rem; }
             .active-popup { z-index: 75 !important; }
@@ -68,6 +68,8 @@
             .controls-bar { padding: 6px 8px; gap: 5px; }
             .ctrl-btn { padding: 5px 9px; font-size: 0.74rem; }
         }
+    
+        @media (max-width: 800px) { .day-hud, #dayHud { display: none !important; } }
     </style>
 </head>
 <body>
